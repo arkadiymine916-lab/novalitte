@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaLite — лёгкий лаунчер для Minecraft</title>
+<style>
+  :root {
+    --bg: #0f121e; --card: #181e30; --card-hi: #232c44;
+    --accent: #3b82f6; --ok: #22c55e; --text: #e2e8f0; --muted: #94a3b8;
+    --star-blue: #38bdf8; --star-yellow: #facc15;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* шапка */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,18,30,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #232c44;
+  }
+  .nav { display: flex; align-items: center; gap: 16px; padding: 14px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .logo .star {
+    width: 34px; height: 34px; flex: none;
+    background:
+      radial-gradient(circle at 50% 58%, var(--star-yellow) 0 26%, transparent 27%),
+      conic-gradient(from -90deg at 50% 50%,
+        var(--star-blue) 0deg, var(--star-blue) 36deg, transparent 36deg 72deg,
+        var(--star-blue) 72deg 108deg, transparent 108deg 144deg,
+        var(--star-blue) 144deg 180deg, transparent 180deg 216deg,
+        var(--star-blue) 216deg 252deg, transparent 252deg 288deg,
+        var(--star-blue) 288deg 324deg, transparent 324deg 360deg);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    background: var(--star-blue);
+  }
+  .logo .star::after {
+    content: ""; display: block; width: 100%; height: 100%;
+    background: var(--star-yellow);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    transform: scale(.55); transform-origin: 50% 55%;
+  }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .nav a:hover { color: var(--text); }
+  .nav .dl {
+    margin-left: auto; background: var(--ok); color: #fff; font-weight: 700;
+    padding: 10px 22px; border-radius: 10px; text-decoration: none;
+  }
+  .nav .dl:hover { filter: brightness(1.1); }
+
+  /* герой */
+  .hero {
+    text-align: center; padding: 84px 0 64px;
+    background: linear-gradient(180deg, rgba(30,58,138,.35) 0%, transparent 100%);
+  }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; }
+  .hero h1 .lite { color: var(--star-blue); }
+  .hero p { color: var(--muted); font-size: 18px; margin: 18px auto 30px; max-width: 560px; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 15px 34px; border-radius: 12px; font-weight: 700; font-size: 17px;
+    text-decoration: none; display: inline-block; transition: transform .12s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-green { background: var(--ok); color: #fff; }
+  .btn-blue  { background: var(--accent); color: #fff; }
+
+  /* карточки-фичи */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 40px 0 70px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 26px 22px;
+    border: 1px solid transparent; transition: .15s;
+  }
+  .card:hover { background: var(--card-hi); transform: translateY(-3px); }
+  .card .ico { font-size: 30px; }
+  .card h3 { margin: 12px 0 8px; font-size: 18px; }
+  .card p  { color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+  /* таблица серверов */
+  .servers { padding: 30px 0 80px; }
+  .servers h2 { font-size: 28px; margin-bottom: 20px; }
+  .srv {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
+  }
+  .srv:hover { background: var(--card-hi); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); flex: none; }
+  .srv .name { font-weight: 700; }
+  .srv .addr { color: var(--muted); font-family: Consolas, monospace; font-size: 14px; }
+  .srv .on  { margin-left: auto; color: var(--ok); font-size: 14px; }
+
+  /* подвал */
+  footer { border-top: 1px solid #232c44; padding: 26px 0; color: var(--muted); font-size: 14px; text-align: center; }
+  footer .star-s { color: var(--star-yellow); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="star"></span> NovaLite</div>
+    <a href="#features">Возможности</a>
+    <a href="#servers">Серверы</a>
+    <a class="dl" href="#download">Скачать</a>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <h1>Nova<span class="lite">Lite</span></h1>
+  <p>Лёгкий лаунчер для Minecraft: русский язык, FOV 91, 210 FPS, авто-моды и мгновенное подключение к серверам — одним кликом.</p>
+  <div class="btns" id="download">
+    <a class="btn btn-green" href="#">▶ Скачать</a>
+    <a class="btn btn-blue" href="#features">Что внутри</a>
+  </div>
+</section>
+
+<section id="features" class="wrap features">
+  <div class="card"><div class="ico">⚡</div><h3>Установка в один клик</h3><p>Java, ядро игры, Fabric и библиотеки качаются сами. Просто нажми «Играть».</p></div>
+  <div class="card"><div class="ico">🖥️</div><h3>Серверы рядом</h3><p>Список серверов со статусом «онлайн»: клик — и ты уже в игре, без меню.</p></div>
+  <div class="card"><div class="ico">🧩</div><h3>Моды и шейдеры</h3><p>Catalog Modrinth прямо в лаунчере: моды, ресурспаки, шейдеры и карты.</p></div>
+  <div class="card"><div class="ico">🎮</div><h3>Настройки из коробки</h3><p>Русский язык, интерфейс 2, FOV 91, лимит 210 FPS и чувствительность 64% — сразу.</p></div>
+  <div class="card"><div class="ico">👜</div><h3>Portable</h3><p>Данные хранятся рядом с программой. Перенёс папку — перенёс всё.</p></div>
+  <div class="card"><div class="ico">⭐</div><h3>Лёгкий</h3><p>Один файл, ничего лишнего. Запускается даже на слабых ПК.</p></div>
+</section>
+
+<section id="servers" class="wrap servers">
+  <h2>Серверы в списке</h2>
+  <div class="srv"><span class="dot"></span><span class="name">NLServer</span><span class="addr">localhost:25565</span><span class="on">твой сервер</span></div>
+  <div class="srv"><span class="dot"></span><span class="name">SkyBars</span><span class="addr">momo.skybars.me</span><span class="on">онлайн ✓</span></div>
+  <div class="srv"><span class="dot"></span><span class="name">ReallyWorld</span><span class="addr">mc.reallyworld.ru</span><span class="on">онлайн ✓</span></div>
+  <div class="srv"><span class="dot"></span><span class="name">FunTime</span><span class="addr">play.funtime.su</span><span class="on">онлайн ✓</span></div>
+  <div class="srv"><span class="dot"></span><span class="name">MigosMc</span><span class="addr">mc.migosmc.net</span><span class="on">онлайн ✓</span></div>
+  <div class="srv"><span class="dot"></span><span class="name">SektaMC</span><span class="addr">go.joinsekta.pro</span><span class="on">онлайн ✓</span></div>
+</section>
+
+<footer><div class="wrap">NovaLite <span class="star-s">★</span> сделано с любовью к кубам</footer>
+
+</body>
+</html>
